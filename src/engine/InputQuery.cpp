@@ -196,6 +196,14 @@ unsigned InputQuery::getNumberOfEquations() const
     return _equations.size();
 }
 
+void InputQuery::getEquations( List<Equation> &equations ) const
+{
+    for ( auto eq : _equations )
+    {
+        equations.append( *eq );
+    }
+}
+
 void InputQuery::addPiecewiseLinearConstraint( PiecewiseLinearConstraint *constraint )
 {
     _plConstraints.push_back( constraint );

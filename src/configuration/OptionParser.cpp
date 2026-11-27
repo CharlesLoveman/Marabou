@@ -136,7 +136,11 @@ void OptionParser::initialize()
         "prove-unsat",
         boost::program_options::bool_switch( &( ( *_boolOptions )[Options::PRODUCE_PROOFS] ) )
             ->default_value( ( *_boolOptions )[Options::PRODUCE_PROOFS] ),
-        "Produce proofs of UNSAT and check them" )
+        "Produce proofs of UNSAT and check them" )(
+        "qll-score",
+        boost::program_options::bool_switch( &( ( *_boolOptions )[Options::PRODUCE_QLL_SCORE] ) )
+            ->default_value( ( *_boolOptions )[Options::PRODUCE_QLL_SCORE] ),
+        "Produce quantative score for SAT witnesses." )
 #ifdef ENABLE_GUROBI
 #endif // ENABLE_GUROBI
         ;

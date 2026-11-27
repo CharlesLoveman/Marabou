@@ -83,6 +83,10 @@ public:
         // logically-consecutive weighted sum layers into a single
         // weighted sum layer, to reduce the number of variables
         DO_NOT_MERGE_CONSECUTIVE_WEIGHTED_SUM_LAYERS,
+
+        // Outputs a quantative value representing how far a SAT witness
+        // is from the boundary, if a witness is found.
+        PRODUCE_QLL_SCORE,
     };
 
     enum IntOptions {

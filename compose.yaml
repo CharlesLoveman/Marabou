@@ -1,0 +1,10 @@
+services:
+  marabou:
+    platform: linux/amd64
+    build: .
+    volumes:
+      - ./src:/Marabou/src
+      - ./build:/Marabou/build
+    entrypoint: /bin/bash
+    stdin_open: true
+    tty: true

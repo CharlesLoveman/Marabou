@@ -25,6 +25,7 @@
 #include "OnnxParser.h"
 #include "Options.h"
 #include "PropertyParser.h"
+#include "QLLConstraintVisitor.h"
 #include "QueryLoader.h"
 #include "VnnLibParser.h"
 
@@ -248,7 +249,9 @@ void Marabou::solveQuery()
     // TODO: update the variable assignment using NLR if possible and double-check that all the
     // constraints are indeed satisfied.
     if ( _engine->getExitCode() == Engine::SAT )
+    {
         _engine->extractSolution( _inputQuery );
+    }
 }
 
 void Marabou::displayResults( unsigned long long microSecondsElapsed ) const
@@ -279,6 +282,20 @@ void Marabou::displayResults( unsigned long long microSecondsElapsed ) const
                     i,
                     _inputQuery.getSolutionValue( _inputQuery.outputVariableByIndex( i ) ) );
         printf( "\n" );
+
+        if ( Options::get()->getBool( Options::PRODUCE_QLL_SCORE ) )
+        {
+            QLLConstraintVisitor visitor = QLLConstraintVisitor( _inputQuery );
+            std::optional<double> result = visitor.visitInputQuery( _inputQuery );
+            if ( result.has_value() )
+            {
+                printf( "QLL Score: %f\n", result.value() );
+            }
+            else
+            {
+                printf( "Failed to compute QLL score\n" );
+            }
+        }
     }
     else if ( result == Engine::TIMEOUT )
     {

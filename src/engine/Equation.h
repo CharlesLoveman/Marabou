@@ -16,6 +16,7 @@
 #ifndef __Equation_h__
 #define __Equation_h__
 
+#include "ConstraintVisitor.h"
 #include "List.h"
 #include "MString.h"
 #include "Set.h"
@@ -112,6 +113,11 @@ public:
 
     void dump() const;
     void dump( String &output ) const;
+
+    template <class T> std::optional<T> accept( const ConstraintVisitor<T> *visitor ) const
+    {
+        return visitor->visitEquation( *this );
+    }
 };
 
 #endif // __Equation_h__

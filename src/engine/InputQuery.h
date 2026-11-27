@@ -19,6 +19,7 @@
 
 #include "CDMap.h"
 #include "CommonError.h"
+#include "ConstraintVisitor.h"
 #include "Equation.h"
 #include "IQuery.h"
 #include "List.h"
@@ -166,6 +167,11 @@ public:
     {
         _userContext.popto( toLevel );
     };
+
+    template <class T> std::optional<T> accept( const ConstraintVisitor<T> *visitor ) const
+    {
+        return visitor->visitInputQuery( *this );
+    }
 
 private:
     /*
