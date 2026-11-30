@@ -3,6 +3,28 @@
 #include "Equation.h"
 #include "InputQuery.h"
 
+#include <cmath>
+
+double l2norm( const Equation &c )
+{
+    double length_squared = 0.0;
+    for ( const auto &variable : c.getListParticipatingVariables() )
+    {
+        length_squared += c.getCoefficient( variable ) * c.getCoefficient( variable );
+    }
+    return sqrt( length_squared );
+}
+
+double linfnorm( const Equation &c )
+{
+    double result = 0.0;
+    for ( const auto &variable : c.getListParticipatingVariables() )
+    {
+        result = std::max( result, c.getCoefficient( variable ) );
+    }
+    return result;
+}
+
 std::optional<double> QLLConstraintVisitor::visitEquation( const Equation &c ) const
 {
     double lhs = 0.0;
@@ -25,15 +47,18 @@ std::optional<double> QLLConstraintVisitor::visitEquation( const Equation &c ) c
         const double coefficient = c.getCoefficient( variable );
         lhs += coefficient * inputQuery.getSolutionValue( variable );
     }
+    const double norm = l2norm( c );
+    lhs -= c._scalar;
+    lhs /= norm;
     switch ( c._type )
     {
     case Equation::EQ:
-        return std::fabs( c._scalar - lhs );
+        return std::fabs( lhs );
     case Equation::GE:
-        return c._scalar - lhs;
+        return -lhs;
         break;
     case Equation::LE:
-        return lhs - c._scalar;
+        return lhs;
     }
 }
 
